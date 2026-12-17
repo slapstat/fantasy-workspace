@@ -4,7 +4,7 @@ Six-repo fantasy hockey application (SlapStat):
 
 | Repo | Role | Port |
 |---|---|---|
-| `fantasy-web` | Angular frontend | 4200 |
+| `fantasy-web` | Frontend: Angular, moving to React route by route (fantasy-web#1295) | 4200 |
 | `fantasy-bff` | Spring Boot 4 BFF (auth, orchestration) | 8080 |
 | `fantasy-db-service` | Spring Boot 4 persistence (users, projections, shares — Postgres) | 8086 |
 | `fantasy-yahoo-service` | Spring Boot 4 Yahoo integration (per-user OAuth, league settings, **cached player read model** — identity, eligible positions, season stats; Postgres) | 8088 |
@@ -35,8 +35,9 @@ All inter-service HTTP is **OpenAPI-first**:
   `specs/openapi.json` (regenerate: `python -m projection.openapi_export`). Consumers pin
   that committed file — never fetch it from the running service, whose docs routes are
   going behind the key or off (fantasy-projection-service#168).
-- **Typed clients from the spec, never hand-rolled HTTP.** web → bff: `ng-openapi-gen`
-  (`npm run generate:api`). bff → downstream: `openapi-generator` Gradle plugin
+- **Typed clients from the spec, never hand-rolled HTTP.** web → bff: `ng-openapi-gen` for
+  Angular code, `openapi-typescript` + `openapi-fetch` for React code, both from the same pinned
+  spec (`npm run generate:api` makes both). bff → downstream: `openapi-generator` Gradle plugin
   (`openApiGenerate`, `generateYahooClient`, `generateEspnClient`, `generateProjectionClient`).
 - The consumer commits a **verbatim pinned copy** of the producer's spec under `specs/`.
   `check-pinned-spec.sh` (bff, web) fails a PR that itself broke the pin and only warns if
