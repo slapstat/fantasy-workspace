@@ -111,6 +111,14 @@ complete answer):
 
 A path that differs from what the issue proposed is a line for `DECISIONS.md`.
 
+## No components of our own
+
+**Never build a UI component of your own unless Alexander has explicitly said to, for that very
+component.** `fantasy-web`'s interface is built from its design system (shadcn/ui in
+`app/components/ui`, under our own theme) and nothing else. Missing something: a variant on what is
+there, then `shadcn add`, then composing what there is, and if none of that works **stop and ask**.
+`fantasy-web/CLAUDE.md` and its `DESIGN.md` hold the detail; lint and CI hold the rule.
+
 ## Copy is written in its own pass
 
 **A build writes no copy.** Copy written as a side effect of a component got no thought, and
